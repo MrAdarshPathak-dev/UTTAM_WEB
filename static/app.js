@@ -85,8 +85,13 @@ function appendMessage(role, content, provider = "") {
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
-  // Use textContent (never innerHTML) to prevent XSS attacks.
-  bubble.textContent = content;
+  if (role === "assistant") {
+    // Render the model's markdown, sanitized so this stays as safe as textContent was.
+    bubble.innerHTML = DOMPurify.sanitize(marked.parse(content));
+  } else {
+    // User's own input stays plain text — nothing to render here.
+    bubble.textContent = content;
+  }
 
   wrapper.append(meta, bubble);
   messagesEl.append(wrapper);
