@@ -1,0 +1,28 @@
+# Byte-compiled / Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets 
+.env
+.env.*
+!.env.example
+
+# Testing / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archived desktop prototype & future notes (not part of web deployment)
+later_updates/

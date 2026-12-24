@@ -1,0 +1,19 @@
+# Render Blueprint for UTTAM Web (Infrastructure as Code).
+# Never put real API keys in this file — `sync: false` prompts you in the Render dashboard.
+services:
+  - type: web
+    name: uttam-web
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash

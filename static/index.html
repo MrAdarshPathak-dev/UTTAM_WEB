@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UTTAM — AI Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">U</div>
+          <div>
+            <h1>UTTAM</h1>
+            <p class="subtitle">
+              <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+              <span id="status-text">Ready</span>
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="new-chat-btn"
+          class="ghost-btn"
+          title="Clear your chat history saved in this browser"
+        >
+          New chat
+        </button>
+      </header>
+
+      <main class="chat-shell">
+        <section
+          id="messages"
+          class="messages"
+          role="log"
+          aria-live="polite"
+          aria-label="Conversation"
+        >
+          <div id="empty-state" class="empty-state">
+            <h2>How can I help today?</h2>
+            <p>
+              Ask a question, debug code, or brainstorm ideas. Your chat history
+              stays private inside your own browser.
+            </p>
+            <div class="suggestions">
+              <button type="button" class="chip" data-prompt="Explain REST APIs like I'm a beginner.">
+                Explain REST APIs
+              </button>
+              <button type="button" class="chip" data-prompt="Give me 3 portfolio project ideas using FastAPI.">
+                FastAPI project ideas
+              </button>
+              <button type="button" class="chip" data-prompt="What is the difference between GET and POST?">
+                GET vs POST
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <form id="composer" class="composer" novalidate>
+          <div class="composer-box">
+            <label for="message-input" class="sr-only">Message UTTAM</label>
+            <textarea
+              id="message-input"
+              rows="1"
+              placeholder="Message UTTAM…"
+              autocomplete="off"
+              maxlength="4000"
+            ></textarea>
+            <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+              Send
+            </button>
+          </div>
+          <p class="hint">
+            History is saved locally per browser. Avoid sharing passwords or sensitive secrets.
+          </p>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
